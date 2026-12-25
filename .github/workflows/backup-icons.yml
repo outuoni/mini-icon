@@ -1,0 +1,24 @@
+name: Backup Icons
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download missing icons
+        run: |
+          mkdir -p Color
+          for f in Apple_Fitness Game AI Telegram_X Facebook DomesticMedia ForeignMedia Japan Taiwan Korea IN; do
+            curl -fsSL -o Color/$f.png https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/$f.png
+          done
+          for f in Direct GlobalMedia; do
+            curl -fsSL -o Color/$f.png https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/$f.png
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Color
+          git diff --cached --quiet || git commit -m "Backup 13 missing icons from Koolson/Qure"
+          git push
