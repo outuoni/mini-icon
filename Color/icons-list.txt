@@ -1,8 +1,0 @@
-https://raw.githubusercontent.com/outuoni/mini-icon/main/Plugin/BaiduMap_remove_ads.png	BaiduMap.png
-https://raw.githubusercontent.com/outuoni/mini-icon/main/Plugin/Cainiao_remove_ads.png	Cainiao.png
-https://raw.githubusercontent.com/outuoni/mini-icon/main/Plugin/Meituan-MeituanWaimai.png	MeituanWaimai.png
-https://raw.githubusercontent.com/outuoni/mini-icon/main/Plugin/LuckinCoffee_remove_ads.png	LuckinCoffee.png
-https://raw.githubusercontent.com/outuoni/mini-icon/main/Plugin/Taobao_remove_ads.png	Taobao.png
-https://raw.githubusercontent.com/outuoni/mini-icon/main/Plugin/TmallGenie.png	Tmall.png
-https://raw.githubusercontent.com/outuoni/mini-icon/main/Plugin/zhihu.png	Zhihu.png
-https://raw.githubusercontent.com/outuoni/mini-icon/main/Plugin/YouKu_Video_remove_ads.png	Youku.png
