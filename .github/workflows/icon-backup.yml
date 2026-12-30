@@ -1,0 +1,26 @@
+name: icon-backup
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download icons
+        run: |
+          mkdir -p Plugin
+          ok=0; fail=0
+          while IFS=$'\t' read -r url name; do
+            [ -z "$url" ] && continue
+            if curl -sL --fail --max-time 30 -o "Plugin/$name" "$url"; then ok=$((ok+1)); else fail=$((fail+1)); echo "FAIL $name $url"; fi
+          done < Plugin/icons-list.txt
+          echo "ok=$ok fail=$fail"
+          rm -f Plugin/icons-list.txt .github/workflows/icon-backup.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Backup more plugin icons to Plugin folder" || echo "nothing to commit"
+          git push
